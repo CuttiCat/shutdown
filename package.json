@@ -1,0 +1,47 @@
+{
+  "name": "@moontalk/shutdown",
+  "publishConfig": {
+    "registry": "https://registry.gitflic.ru/company/moontalk/package/-/npm/",
+    "access": "restricted"
+  },
+  "version": "2.0.0",
+  "description": "MoonTalk library for shutting down the application",
+  "type": "module",
+  "packageManager": "pnpm@10.17.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "lint:fix:unsafe": "biome check --write --unsafe .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "clean": "rimraf ./dist",
+    "build": "tsc --noEmit -p ./tsconfig.build.json && tsdown",
+    "test": "tsx --test \"./tests/**/*.test.ts\"",
+    "test:watch": "tsx --test --watch",
+    "test:coverage": "tsx --test --experimental-test-coverage"
+  },
+  "dependencies": {
+    "@moontalk/types": "^1.2.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.13",
+    "@types/node": "^25.0.3",
+    "rimraf": "^6.1.0",
+    "tsdown": "0.19.0-beta.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "files": [
+    "dist/**/*"
+  ]
+}
