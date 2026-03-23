@@ -19,7 +19,7 @@ import type {
  * - Необработанных промисов (unhandledRejection)
  *
  * При получении сигнала или ошибки:
- * 1. Вызываются все зарегистрированные callbacks через `onShutdown`
+ * 1. Вызываются все зарегистрированные callbacks через `onShutdown` в **обратном порядке регистрации** (LIFO), как при раскрутке стека зависимостей
  * 2. Ожидается завершение всех асинхронных операций (с таймаутом)
  * 3. Отменяется регистрация всех обработчиков
  * 4. Процесс завершается с кодом выхода (0 для сигналов, 1 для ошибок)
@@ -154,7 +154,8 @@ export function registerShutdown({
 
     logger?.debug("Unregistering shutdown...")
 
-    for (const disposer of unregisterShutdownCallbacks) disposer()
+    for (let i = unregisterShutdownCallbacks.length - 1; i >= 0; i--)
+      unregisterShutdownCallbacks[i]?.()
 
     for (const [signal, listener] of processShutdownEventListeners)
       process.removeListener(signal, listener)
@@ -173,7 +174,7 @@ export function registerShutdown({
    * 1. Проверяет, что shutdown ещё не начат (повторные вызовы игнорируются)
    * 2. Устанавливает статус "shuttingDown"
    * 3. Запускает таймер таймаута (при превышении — принудительный process.exit(1))
-   * 4. Вызывает все зарегистрированные callbacks последовательно
+   * 4. Вызывает все зарегистрированные callbacks в **обратном порядке регистрации** (LIFO)
    * 5. Отменяет регистрацию обработчиков
    * 6. Завершает процесс с соответствующим кодом выхода (0 для сигналов, 1 для ошибок)
    *
@@ -197,7 +198,8 @@ export function registerShutdown({
     }, timeout)
 
     try {
-      for (const callback of onShutdownCallbacks) await callback(options)
+      for (let i = onShutdownCallbacks.length - 1; i >= 0; i--)
+        await onShutdownCallbacks[i]?.(options)
 
       clearTimeout(timeoutId)
       unregisterShutdown()

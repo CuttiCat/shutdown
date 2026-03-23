@@ -4,7 +4,7 @@
     "registry": "https://registry.gitflic.ru/company/moontalk/package/-/npm/",
     "access": "restricted"
   },
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "MoonTalk library for shutting down the application",
   "type": "module",
   "packageManager": "pnpm@10.17.0",

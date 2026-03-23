@@ -118,7 +118,7 @@ test("onShutdown can only be called when status is waiting", async () => {
   assert.strictEqual(callbackCalled, false)
 })
 
-test("onShutdown: callbacks are invoked in order", async () => {
+test("onShutdown: callbacks are invoked in reverse registration order (LIFO)", async () => {
   const callOrder: number[] = []
   const shutdown = registerShutdown({
     logger: createMockLogger(),
@@ -138,7 +138,7 @@ test("onShutdown: callbacks are invoked in order", async () => {
 
   await shutdown.shutdown({ by: "signal", signal: "SIGTERM" })
 
-  assert.deepStrictEqual(callOrder, [1, 2, 3])
+  assert.deepStrictEqual(callOrder, [3, 2, 1])
 })
 
 test("onShutdown supports async callbacks", async () => {
