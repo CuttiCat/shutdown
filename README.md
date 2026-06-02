@@ -1,6 +1,6 @@
-# @moontalk/shutdown
+# @cutticat/shutdown
 
-Библиотека для регистрации graceful shutdown обработчиков в Node.js приложениях MoonTalk.
+Библиотека для регистрации graceful shutdown обработчиков в Node.js приложениях CuttiCat.
 
 ## Содержание
 
@@ -25,13 +25,13 @@
 ## Установка
 
 ```bash
-pnpm i @moontalk/shutdown
+pnpm i @cutticat/shutdown
 ```
 
 ## Быстрый старт
 
 ```typescript
-import { registerShutdown } from "@moontalk/shutdown"
+import { registerShutdown } from "@cutticat/shutdown"
 
 const shutdown = registerShutdown({
   onShutdown: async (options) => {

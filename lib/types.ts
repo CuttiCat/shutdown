@@ -1,4 +1,4 @@
-import type { DeepWritable, FullyUndefinable, Logger } from "@moontalk/types"
+import type { DeepWritable, FullyUndefinable, Logger } from "@cutticat/types"
 import type { shutdownDefaults } from "./constants.js"
 
 /**

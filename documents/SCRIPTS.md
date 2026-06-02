@@ -1,4 +1,4 @@
-# Скрипты @moontalk/shutdown
+# Скрипты @cutticat/shutdown
 
 > Документация по скриптам [`package.json`](../package.json) библиотеки graceful shutdown
 

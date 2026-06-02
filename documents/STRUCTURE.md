@@ -1,4 +1,4 @@
-# Структура @moontalk/shutdown
+# Структура @cutticat/shutdown
 
 > Организация файлов и директорий библиотеки graceful shutdown для Node.js
 
@@ -10,7 +10,7 @@
 
 ## Обзор
 
-`@moontalk/shutdown` — standalone-библиотека для регистрации graceful shutdown обработчиков в Node.js. Регистрирует обработчики сигналов (SIGINT, SIGTERM, SIGHUP), необработанных исключений и промисов. Собирается в ESM-модуль через tsdown. Исходники в `lib/`, тесты в `tests/`, артефакты — в `dist/`.
+`@cutticat/shutdown` — standalone-библиотека для регистрации graceful shutdown обработчиков в Node.js. Регистрирует обработчики сигналов (SIGINT, SIGTERM, SIGHUP), необработанных исключений и промисов. Собирается в ESM-модуль через tsdown. Исходники в `lib/`, тесты в `tests/`, артефакты — в `dist/`.
 
 ## Корневая директория
 

@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert"
-import type { Logger } from "@moontalk/types"
+import type { Logger } from "@cutticat/types"
 import { registerShutdown, shutdownDefaults } from "@/index.js"
 import type { ShutdownOptions } from "@/index.js"
 
