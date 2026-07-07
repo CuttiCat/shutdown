@@ -11,34 +11,34 @@ import type {
 } from "./types.js"
 
 /**
- * Регистрирует обработчики graceful shutdown для Node.js приложения.
+ * Registers graceful shutdown handlers for a Node.js application.
  *
- * Функция регистрирует обработчики для:
- * - Сигналов процесса (SIGINT, SIGTERM, SIGHUP по умолчанию)
- * - Необработанных исключений (uncaughtException)
- * - Необработанных промисов (unhandledRejection)
+ * The function registers handlers for:
+ * - Process signals (SIGINT, SIGTERM, SIGHUP by default)
+ * - Uncaught exceptions (uncaughtException)
+ * - Unhandled promise rejections (unhandledRejection)
  *
- * При получении сигнала или ошибки:
- * 1. Вызываются все зарегистрированные callbacks через `onShutdown` в **обратном порядке регистрации** (LIFO), как при раскрутке стека зависимостей
- * 2. Ожидается завершение всех асинхронных операций (с таймаутом)
- * 3. Отменяется регистрация всех обработчиков
- * 4. Процесс завершается с кодом выхода (0 для сигналов, 1 для ошибок)
+ * When a signal or error is received:
+ * 1. All registered callbacks via `onShutdown` are invoked in **reverse registration order** (LIFO), like unwinding a dependency stack
+ * 2. All async operations are awaited (with a timeout)
+ * 3. All handlers are unregistered
+ * 4. The process exits with the appropriate exit code (0 for signals, 1 for errors)
  *
- * @param options - Опции для настройки shutdown обработчиков.
- * @returns Объект для управления shutdown процессом.
+ * @param options - Options for configuring shutdown handlers.
+ * @returns Object for managing the shutdown process.
  *
  * @example
  * ```typescript
  * const shutdown = registerShutdown({
  *   onShutdown: async (options) => {
  *     console.log("Shutting down...", options);
- *     // Закрытие соединений, сохранение данных и т.д.
+ *     // Close connections, persist data, etc.
  *   },
  *   logger: console,
  *   timeout: 5000
  * });
  *
- * // Позже можно добавить дополнительные обработчики
+ * // Additional handlers can be added later
  * shutdown.onShutdown(async () => {
  *   await closeDatabase();
  * });
@@ -55,11 +55,11 @@ export function registerShutdown({
 }: DeepReadonly<RegisterShutdownOptions> = {}): RegisteredShutdown {
   // Variables
 
-  /** Слушатели process (сигналы, uncaughtException, unhandledRejection) для последующего удаления при dispose/unregister. */
+  /** process listeners (signals, uncaughtException, unhandledRejection) for removal on dispose/unregister. */
   const processShutdownEventListeners = new Map<string, (...args: unknown[]) => void>()
-  /** Функции отмены, возвращаемые register-колбэками (например, server.close). */
+  /** Unregister functions returned by register callbacks (e.g. server.close). */
   const unregisterShutdownCallbacks: UnregisterShutdownCallback[] = []
-  /** Колбэки, вызываемые при shutdown (onShutdown + register). */
+  /** Callbacks invoked on shutdown (onShutdown + register). */
   const onShutdownCallbacks: OnShutdownCallback[] = []
 
   if (onShutdown) onShutdownCallbacks.push(onShutdown)
@@ -103,8 +103,8 @@ export function registerShutdown({
   // - Registration
 
   /**
-   * Регистрирует обработчики событий процесса для graceful shutdown.
-   * Устанавливает слушатели для сигналов, необработанных исключений и промисов.
+   * Registers process event handlers for graceful shutdown.
+   * Sets up listeners for signals, uncaught exceptions, and unhandled rejections.
    */
   function setupShutdownHandlers() {
     const logger = typeof loggerOrFactory === "function" ? loggerOrFactory() : loggerOrFactory
@@ -146,8 +146,8 @@ export function registerShutdown({
   // - Unregistration
 
   /**
-   * Отменяет регистрацию всех shutdown обработчиков.
-   * Удаляет все слушатели событий процесса и вызывает функции отмены регистрации.
+   * Unregisters all shutdown handlers.
+   * Removes all process event listeners and invokes unregister functions.
    */
   function unregisterShutdown() {
     const logger = typeof loggerOrFactory === "function" ? loggerOrFactory() : loggerOrFactory
@@ -168,20 +168,20 @@ export function registerShutdown({
   // - Shutdown
 
   /**
-   * Выполняет graceful shutdown процесса.
+   * Performs graceful process shutdown.
    *
-   * Последовательность действий:
-   * 1. Проверяет, что shutdown ещё не начат (повторные вызовы игнорируются)
-   * 2. Устанавливает статус "shuttingDown"
-   * 3. Запускает таймер таймаута (при превышении — принудительный process.exit(1))
-   * 4. Вызывает все зарегистрированные callbacks в **обратном порядке регистрации** (LIFO)
-   * 5. Отменяет регистрацию обработчиков
-   * 6. Завершает процесс с соответствующим кодом выхода (0 для сигналов, 1 для ошибок)
+   * Sequence of actions:
+   * 1. Verifies shutdown has not started yet (repeated calls are ignored)
+   * 2. Sets status to "shuttingDown"
+   * 3. Starts the timeout timer (on expiry — forceful process.exit(1))
+   * 4. Invokes all registered callbacks in **reverse registration order** (LIFO)
+   * 5. Unregisters handlers
+   * 6. Exits the process with the appropriate exit code (0 for signals, 1 for errors)
    *
-   * При ошибке в callback или срабатывании таймаута процесс завершается с кодом 1.
-   * Promise, возвращаемый shutdown(), не разрешается — процесс завершается до этого.
+   * On callback error or timeout, the process exits with code 1.
+   * The Promise returned by shutdown() does not resolve — the process exits before that.
    *
-   * @param options - Опции shutdown, описывающие причину завершения.
+   * @param options - Shutdown options describing the termination reason.
    */
   async function shutdown(options: Readonly<ShutdownOptions>) {
     if (status !== "waiting") return

@@ -1,34 +1,34 @@
 # @cutticat/shutdown
 
-Библиотека для регистрации graceful shutdown обработчиков в Node.js приложениях CuttiCat.
+Library for registering graceful shutdown handlers in CuttiCat Node.js applications.
 
-## Содержание
+## Contents
 
-- [Обзор](#обзор)
-- [Установка](#установка)
-- [Быстрый старт](#быстрый-старт)
+- [Overview](#overview)
+- [Installation](#installation)
+- [Quick start](#quick-start)
 - [API](#api)
-- [Документация](#документация)
-- [Важно](#важно)
-- [Требования](#требования)
+- [Documentation](#documentation)
+- [Important](#important)
+- [Requirements](#requirements)
 
-## Обзор
+## Overview
 
-Библиотека регистрирует обработчики для:
+The library registers handlers for:
 
-- **Сигналов процесса** (SIGINT, SIGTERM, SIGHUP по умолчанию)
-- **Необработанных исключений** (uncaughtException)
-- **Необработанных промисов** (unhandledRejection)
+- **Process signals** (SIGINT, SIGTERM, SIGHUP by default)
+- **Uncaught exceptions** (uncaughtException)
+- **Unhandled promise rejections** (unhandledRejection)
 
-При получении сигнала или ошибки вызываются зарегистрированные callbacks, ожидается их завершение (с таймаутом), затем процесс завершается с соответствующим кодом выхода.
+When a signal or error is received, registered callbacks are invoked, their completion is awaited (with a timeout), and then the process exits with the appropriate exit code.
 
-## Установка
+## Installation
 
 ```bash
 pnpm i @cutticat/shutdown
 ```
 
-## Быстрый старт
+## Quick start
 
 ```typescript
 import { registerShutdown } from "@cutticat/shutdown"
@@ -43,7 +43,7 @@ const shutdown = registerShutdown({
   timeout: 5000,
 })
 
-// Добавить дополнительные обработчики
+// Add additional handlers later
 shutdown.onShutdown(async () => {
   await flushLogs()
 })
@@ -53,47 +53,48 @@ shutdown.onShutdown(async () => {
 
 ### `registerShutdown(options)`
 
-Регистрирует graceful shutdown обработчики. Возвращает объект `RegisteredShutdown`.
+Registers graceful shutdown handlers. Returns a `RegisteredShutdown` object.
 
-**Опции:**
+**Options:**
 
-- `onShutdown` — callback, вызываемый при shutdown (может быть асинхронным)
-- `register` — callback для регистрации дополнительных обработчиков (например, для HTTP-сервера)
-- `logger` — логгер или фабрика логгера
-- `signals` — список сигналов (по умолчанию `["SIGINT", "SIGTERM", "SIGHUP"]`)
-- `timeout` — таймаут в мс (по умолчанию 10000)
-- `uncaughtException` — обрабатывать uncaughtException (по умолчанию true)
-- `unhandledRejection` — обрабатывать unhandledRejection (по умолчанию true)
+- `onShutdown` — callback invoked on shutdown (may be async)
+- `register` — callback for registering additional handlers (e.g. for an HTTP server)
+- `logger` — logger or logger factory
+- `signals` — list of signals (default `["SIGINT", "SIGTERM", "SIGHUP"]`)
+- `timeout` — timeout in ms (default 10000)
+- `uncaughtException` — handle uncaughtException (default true)
+- `unhandledRejection` — handle unhandledRejection (default true)
 
 ### `RegisteredShutdown`
 
-- `status` — текущий статус (`waiting` | `disposed` | `shuttingDown`)
-- `dispose()` — отменяет регистрацию без выполнения shutdown
-- `shutdown(options)` — инициирует shutdown
-- `onShutdown(callback)` — добавляет callback
-- `register(callback)` — регистрирует обработчик (получает функцию shutdown)
+- `status` — current status (`waiting` | `disposed` | `shuttingDown`)
+- `dispose()` — unregisters handlers without performing shutdown
+- `shutdown(options)` — initiates shutdown
+- `onShutdown(callback)` — adds a callback
+- `register(callback)` — registers a handler (receives the shutdown function)
 
 ### `shutdownDefaults`
 
-Значения по умолчанию для опций.
+Default option values.
 
-## Документация
+## Documentation
 
-Подробная документация:
+Further documentation:
 
-- [Структура проекта](documents/STRUCTURE.md)
-- [Скрипты](documents/SCRIPTS.md)
-- [Руководство по стилю](documents/STYLE_GUIDE.md)
+- [Project structure](documents/STRUCTURE.md)
+- [Scripts](documents/SCRIPTS.md)
+- [Style guide](documents/STYLE_GUIDE.md)
+- [Contributing](documents/CONTRIBUTING.md)
 
-Полная документация API доступна в JSDoc-комментариях.
+Full API documentation is available in JSDoc comments.
 
-## Важно
+## Important
 
-Рекомендуется вызывать `registerShutdown()` **один раз** на процесс. Множественные вызовы создают несколько наборов обработчиков для одних и тех же событий; повторные shutdown при этом игнорируются, но слушатели остаются до вызова `dispose()`.
+It is recommended to call `registerShutdown()` **once** per process. Multiple calls create several sets of handlers for the same events; repeated shutdowns are ignored, but listeners remain until `dispose()` is called.
 
-Колбэки `onShutdown` вызываются в **обратном порядке регистрации** (LIFO): сначала то, что зарегистрировано последним (например, закрытие HTTP-сервера), затем более ранние (пул БД и т.д.). Функции отмены из `register()` при `dispose()` / завершении shutdown также выполняются в обратном порядке.
+`onShutdown` callbacks are invoked in **reverse registration order** (LIFO): last registered first (e.g. closing the HTTP server), then earlier ones (DB pool, etc.). Unregister functions from `register()` on `dispose()` / shutdown completion also run in reverse order.
 
-## Требования
+## Requirements
 
 - Node.js >= 22.0.0
 - pnpm >= 10.17.0

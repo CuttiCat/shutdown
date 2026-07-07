@@ -2,96 +2,96 @@ import type { DeepWritable, FullyUndefinable, Logger } from "@cutticat/types"
 import type { shutdownDefaults } from "./constants.js"
 
 /**
- * Опции для регистрации shutdown обработчиков.
+ * Options for registering shutdown handlers.
  */
 export type RegisterShutdownOptions = FullyUndefinable<
   DeepWritable<typeof shutdownDefaults> & {
-    /** Callback, вызываемый при shutdown. Может быть асинхронным или синхронным. */
+    /** Callback invoked on shutdown. May be async or sync. */
     onShutdown: OnShutdownCallback
-    /** Callback для регистрации дополнительных shutdown обработчиков. */
+    /** Callback for registering additional shutdown handlers. */
     register: RegisterShutdownCallback
-    /** Логгер или фабрика для получения логгера. Если передана функция, она будет вызываться при каждом логировании. */
+    /** Logger or factory for obtaining a logger. If a function is passed, it is called on each log. */
     logger: Logger | (() => Logger | undefined)
   }
 >
 
 /**
- * Опции, описывающие причину shutdown.
+ * Options describing the shutdown reason.
  */
 export type ShutdownOptions = ShutdownBySignalOptions | ShutdownByErrorOptions
 
 /**
- * Опции shutdown по сигналу от системы.
+ * Shutdown options for a system signal.
  */
 export type ShutdownBySignalOptions = {
-  /** Тип shutdown - по сигналу. */
+  /** Shutdown type — signal. */
   by: "signal"
-  /** Имя сигнала (например, "SIGINT", "SIGTERM"). */
+  /** Signal name (e.g. "SIGINT", "SIGTERM"). */
   signal: string
 }
 
 /**
- * Опции shutdown по ошибке.
+ * Shutdown options for an error.
  */
 export type ShutdownByErrorOptions = {
-  /** Тип shutdown - по ошибке. */
+  /** Shutdown type — error. */
   by: "error"
-  /** Ошибка, вызвавшая shutdown. */
+  /** Error that triggered shutdown. */
   error: unknown
 }
 
 /**
- * Объект, возвращаемый функцией registerShutdown для управления shutdown процессом.
+ * Object returned by registerShutdown for managing the shutdown process.
  */
 export type RegisteredShutdown = {
-  /** Текущий статус shutdown процесса. */
+  /** Current shutdown process status. */
   get status(): ShutdownStatus
-  /** Отменяет регистрацию shutdown обработчиков без выполнения shutdown. */
+  /** Unregisters shutdown handlers without performing shutdown. */
   dispose(): void
-  /** Инициирует shutdown процесс с указанными опциями. */
+  /** Initiates the shutdown process with the given options. */
   shutdown(options: Readonly<ShutdownOptions>): Promise<void>
-  /** Регистрирует дополнительный callback, который будет вызван при shutdown. */
+  /** Registers an additional callback to be invoked on shutdown. */
   onShutdown(callback: OnShutdownCallback): void
-  /** Регистрирует дополнительный shutdown обработчик через callback. */
+  /** Registers an additional shutdown handler via callback. */
   register(callback: RegisterShutdownCallback): void
 }
 
 /**
- * Статус shutdown процесса.
+ * Shutdown process status.
  *
- * - `waiting` — ожидание shutdown (начальное состояние)
- * - `disposed` — shutdown обработчики отменены через dispose()
- * - `shuttingDown` — процесс shutdown начат
+ * - `waiting` — waiting for shutdown (initial state)
+ * - `disposed` — shutdown handlers unregistered via dispose()
+ * - `shuttingDown` — shutdown process started
  */
 export type ShutdownStatus = "waiting" | "disposed" | "shuttingDown"
 
 /**
- * Callback, вызываемый при shutdown.
+ * Callback invoked on shutdown.
  *
- * @param options - Опции shutdown, описывающие причину завершения.
- * @returns Promise или void. Если возвращается Promise, он будет ожидаться перед завершением процесса.
+ * @param options - Shutdown options describing the termination reason.
+ * @returns Promise or void. If a Promise is returned, it is awaited before the process exits.
  */
 export type OnShutdownCallback = (options: Readonly<ShutdownOptions>) => Promise<void> | void
 
 /**
- * Callback для регистрации дополнительных shutdown обработчиков.
+ * Callback for registering additional shutdown handlers.
  *
- * @param shutdown - Функция для инициирования shutdown.
- * @returns Функция для отмены регистрации или undefined.
+ * @param shutdown - Function to initiate shutdown.
+ * @returns Unregister function or undefined.
  */
 export type RegisterShutdownCallback = (
   shutdown: ShutdownCallback
 ) => UnregisterShutdownCallback | undefined
 
 /**
- * Функция для инициирования shutdown процесса.
+ * Function to initiate the shutdown process.
  *
- * @param options - Опции shutdown.
- * @returns Promise, который разрешается после завершения shutdown процесса.
+ * @param options - Shutdown options.
+ * @returns Promise that resolves after the shutdown process completes.
  */
 export type ShutdownCallback = (options: Readonly<ShutdownOptions>) => Promise<void>
 
 /**
- * Функция для отмены регистрации shutdown обработчика.
+ * Function to unregister a shutdown handler.
  */
 export type UnregisterShutdownCallback = () => void

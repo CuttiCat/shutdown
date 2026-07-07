@@ -1,13 +1,13 @@
 /**
- * Значения по умолчанию для настройки shutdown.
+ * Default values for shutdown configuration.
  */
 export const shutdownDefaults = {
-  /** Список сигналов, на которые будет реагировать shutdown. */
+  /** List of signals that shutdown will react to. */
   signals: ["SIGINT", "SIGTERM", "SIGHUP"] as readonly NodeJS.Signals[],
-  /** Таймаут завершения работы в миллисекундах. По истечении таймаута процесс будет принудительно завершен. */
+  /** Shutdown timeout in milliseconds. After the timeout, the process is forcefully terminated. */
   timeout: 10_000 as number,
-  /** Обрабатывать ли необработанные исключения (uncaughtException). */
+  /** Whether to handle uncaught exceptions (uncaughtException). */
   uncaughtException: true as boolean,
-  /** Обрабатывать ли необработанные промисы (unhandledRejection). */
+  /** Whether to handle unhandled promise rejections (unhandledRejection). */
   unhandledRejection: true as boolean,
 } as const

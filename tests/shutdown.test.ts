@@ -4,7 +4,7 @@ import type { Logger } from "@cutticat/types"
 import { registerShutdown, shutdownDefaults } from "@/index.js"
 import type { ShutdownOptions } from "@/index.js"
 
-// Mock logger для тестов (winston Logger имеет chaining, используем приведение типа)
+// Mock logger for tests (winston Logger has chaining, use type assertion)
 const createMockLogger = (): Logger =>
   ({
     debug: () => {},
@@ -13,12 +13,12 @@ const createMockLogger = (): Logger =>
     error: () => {},
   }) as unknown as Logger
 
-// Сохраняем оригинальные методы process
+// Preserve original process methods
 const originalExit = process.exit
 const originalOn = process.on.bind(process)
 const originalRemoveListener = process.removeListener.bind(process)
 
-// Восстановление process после каждого теста
+// Restore process after each test
 test.beforeEach(() => {
   process.exit = originalExit
   process.on = originalOn
@@ -50,7 +50,7 @@ test("registerShutdown uses default values", () => {
   const shutdown = registerShutdown({})
 
   assert.strictEqual(shutdown.status, "waiting")
-  // Проверяем, что обработчики зарегистрированы (через dispose)
+  // Verify handlers are registered (via dispose)
   shutdown.dispose()
   assert.strictEqual(shutdown.status, "disposed")
 })
@@ -73,7 +73,7 @@ test("dispose can only be called when status is waiting", () => {
   shutdown.dispose()
   assert.strictEqual(shutdown.status, "disposed")
 
-  // Повторный вызов не должен изменить статус
+  // Repeated call must not change status
   shutdown.dispose()
   assert.strictEqual(shutdown.status, "disposed")
 })
@@ -88,7 +88,7 @@ test("onShutdown adds callback", async () => {
     callbackCalled = true
   })
 
-  // Мокируем process.exit чтобы не завершать процесс
+  // Mock process.exit to avoid terminating the process
   let exitCode: number | undefined
   process.exit = ((code?: number) => {
     exitCode = code
@@ -235,7 +235,7 @@ test("shutdown can only be called once", async () => {
   await shutdown.shutdown({ by: "signal", signal: "SIGTERM" })
   await shutdown.shutdown({ by: "signal", signal: "SIGTERM" })
 
-  // Callback должен быть вызван только один раз
+  // Callback must be invoked only once
   assert.strictEqual(callbackCallCount, 1)
 })
 

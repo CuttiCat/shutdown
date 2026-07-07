@@ -1,12 +1,24 @@
 {
   "name": "@cutticat/shutdown",
   "publishConfig": {
-    "registry": "https://registry.gitflic.ru/company/cutticat/package/-/npm/",
-    "access": "restricted"
+    "access": "public"
   },
   "version": "3.0.0",
   "description": "CuttiCat library for shutting down the application",
   "author": "Maksim Victorovich Fomin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitflic.ru/project/cutticat-npm/shutdown.git"
+  },
+  "keywords": [
+    "graceful-shutdown",
+    "shutdown",
+    "signals",
+    "sigterm",
+    "nodejs",
+    "process",
+    "cutticat"
+  ],
   "type": "module",
   "packageManager": "pnpm@10.17.0",
   "engines": {
