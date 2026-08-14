@@ -20,7 +20,8 @@ The library registers handlers for:
 - **Uncaught exceptions** (uncaughtException)
 - **Unhandled promise rejections** (unhandledRejection)
 
-When a signal or error is received, registered callbacks are invoked, their completion is awaited (with a timeout), and then the process exits with the appropriate exit code.
+When a signal or error is received, registered callbacks are invoked, their completion is awaited
+(with a timeout), and then the process exits with the appropriate exit code.
 
 ## Installation
 
@@ -90,9 +91,13 @@ Full API documentation is available in JSDoc comments.
 
 ## Important
 
-It is recommended to call `registerShutdown()` **once** per process. Multiple calls create several sets of handlers for the same events; repeated shutdowns are ignored, but listeners remain until `dispose()` is called.
+It is recommended to call `registerShutdown()` **once** per process. Multiple calls create several
+sets of handlers for the same events; repeated shutdowns are ignored, but listeners remain until
+`dispose()` is called.
 
-`onShutdown` callbacks are invoked in **reverse registration order** (LIFO): last registered first (e.g. closing the HTTP server), then earlier ones (DB pool, etc.). Unregister functions from `register()` on `dispose()` / shutdown completion also run in reverse order.
+`onShutdown` callbacks are invoked in **reverse registration order** (LIFO): last registered first
+(e.g. closing the HTTP server), then earlier ones (DB pool, etc.). Unregister functions from
+`register()` on `dispose()` / shutdown completion also run in reverse order.
 
 ## Requirements
 
