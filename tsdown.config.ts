@@ -3,7 +3,7 @@ import { defineConfig } from "tsdown"
 export default defineConfig([
   {
     entry: "./lib/index.ts",
-    format: ["esm"],
+    format: "esm",
     platform: "node",
     tsconfig: "./tsconfig.build.json",
     outDir: "./dist",
