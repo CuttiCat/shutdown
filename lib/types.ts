@@ -48,6 +48,8 @@ export type RegisteredShutdown = {
   get status(): ShutdownStatus
   /** Unregisters shutdown handlers without performing shutdown. */
   dispose(): void
+  /** Same as `dispose()`, so the registration works with `using`. */
+  [Symbol.dispose](): void
   /** Initiates the shutdown process with the given options. */
   shutdown(options: Readonly<ShutdownOptions>): Promise<void>
   /** Registers an additional callback to be invoked on shutdown. */

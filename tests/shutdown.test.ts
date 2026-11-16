@@ -63,6 +63,14 @@ test("dispose changes status to disposed", () => {
   assert.strictEqual(shutdown.status, "waiting")
   shutdown.dispose()
   assert.strictEqual(shutdown.status, "disposed")
+
+  let scoped: ReturnType<typeof registerShutdown> | undefined
+  {
+    using registered = registerShutdown({ logger: createMockLogger() })
+    scoped = registered
+    assert.strictEqual(scoped.status, "waiting")
+  }
+  assert.strictEqual(scoped.status, "disposed")
 })
 
 test("dispose can only be called when status is waiting", () => {
@@ -75,6 +83,8 @@ test("dispose can only be called when status is waiting", () => {
 
   // Repeated call must not change status
   shutdown.dispose()
+  assert.strictEqual(shutdown.status, "disposed")
+  shutdown[Symbol.dispose]()
   assert.strictEqual(shutdown.status, "disposed")
 })
 

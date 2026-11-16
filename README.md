@@ -70,6 +70,8 @@ Registers graceful shutdown handlers. Returns a `RegisteredShutdown` object.
 
 - `status` — current status (`waiting` | `disposed` | `shuttingDown`)
 - `dispose()` — unregisters handlers without performing shutdown
+- `[Symbol.dispose]()` — same as `dispose()`, so `using shutdown = registerShutdown()` unregisters
+  the handlers when the scope ends
 - `shutdown(options)` — initiates shutdown
 - `onShutdown(callback)` — adds a callback
 - `register(callback)` — registers a handler (receives the shutdown function)

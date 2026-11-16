@@ -77,11 +77,9 @@ export function registerShutdown({
       return status
     },
 
-    dispose() {
-      if (status !== "waiting") return
-      unregisterShutdown()
-      status = "disposed"
-    },
+    dispose,
+
+    [Symbol.dispose]: dispose,
 
     async shutdown(options: Readonly<ShutdownOptions>): Promise<void> {
       return shutdown(options)
@@ -101,6 +99,16 @@ export function registerShutdown({
   // Function
 
   // - Registration
+
+  /**
+   * Unregisters shutdown handlers without performing shutdown.
+   * Does nothing once shutdown has started or the handlers are already disposed.
+   */
+  function dispose() {
+    if (status !== "waiting") return
+    unregisterShutdown()
+    status = "disposed"
+  }
 
   /**
    * Registers process event handlers for graceful shutdown.
