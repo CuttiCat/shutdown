@@ -1,5 +1,5 @@
 import type { DeepWritable, FullyUndefinable, Logger } from "@cutticat/types"
-import type { shutdownDefaults } from "./constants.js"
+import type { shutdownDefaults } from "./constants.ts"
 
 /**
  * Options for registering shutdown handlers.

@@ -1,5 +1,5 @@
 import type { DeepReadonly } from "@cutticat/types"
-import { shutdownDefaults } from "./constants.js"
+import { shutdownDefaults } from "./constants.ts"
 import type {
   RegisterShutdownOptions,
   RegisteredShutdown,
@@ -8,7 +8,7 @@ import type {
   ShutdownStatus,
   UnregisterShutdownCallback,
   ShutdownOptions,
-} from "./types.js"
+} from "./types.ts"
 
 /**
  * Registers graceful shutdown handlers for a Node.js application.

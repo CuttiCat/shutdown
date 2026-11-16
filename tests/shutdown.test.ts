@@ -1,8 +1,8 @@
 import { test } from "node:test"
 import assert from "node:assert"
 import type { Logger } from "@cutticat/types"
-import { registerShutdown, shutdownDefaults } from "@/index.js"
-import type { ShutdownOptions } from "@/index.js"
+import { registerShutdown, shutdownDefaults } from "#/index.ts"
+import type { ShutdownOptions } from "#/index.ts"
 
 // Mock logger for tests (winston Logger has chaining, use type assertion)
 const createMockLogger = (): Logger =>

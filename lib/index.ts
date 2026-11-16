@@ -1,3 +1,3 @@
-export * from "./constants.js"
-export * from "./functions.js"
-export * from "./types.js"
+export * from "./constants.ts"
+export * from "./functions.ts"
+export * from "./types.ts"
