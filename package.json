@@ -39,7 +39,8 @@
     "test:watch": "node --test --watch \"./tests/**/*.test.ts\"",
     "test:coverage": "node --test --experimental-test-coverage \"./tests/**/*.test.ts\"",
     "prepack": "md-url-map pack",
-    "postpack": "md-url-map restore"
+    "postpack": "md-url-map restore",
+    "prepare": "husky"
   },
   "dependencies": {
     "@cutticat/types": "^1.7.2"
@@ -48,6 +49,7 @@
     "@biomejs/biome": "^2.6.7",
     "@cutticat/md-url-map": "^2.1.0",
     "@types/node": "^24.19.2",
+    "husky": "^9.1.7",
     "tsdown": "0.23.7",
     "typescript": "^7.0.2"
   },
