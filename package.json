@@ -4,7 +4,7 @@
     "access": "public"
   },
   "version": "3.1.0",
-  "description": "CuttiCat library for shutting down the application",
+  "description": "Graceful shutdown for Node.js: signals, uncaught errors, cleanup with a timeout",
   "author": "Maksim Victorovich Fomin",
   "repository": {
     "type": "git",

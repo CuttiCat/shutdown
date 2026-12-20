@@ -1,6 +1,6 @@
 # @cutticat/shutdown
 
-Library for registering graceful shutdown handlers in CuttiCat Node.js applications.
+Graceful shutdown for Node.js: run cleanup on signals and uncaught errors, with a timeout.
 
 ## Contents
 
