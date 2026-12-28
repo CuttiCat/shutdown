@@ -47,7 +47,8 @@ fatal errors. Built as an ESM module via tsdown. Source in `lib/`, tests in `tes
   syntax only, so Node.js runs the sources as is; `lib` matches the `engines.node` floor
 - **tsconfig.build.json** — extends tsconfig, `lib/` only for builds, with `isolatedDeclarations`
 - **tsdown.config.ts** — builds from `lib/index.ts` to `dist/`, ESM + d.ts
-- **biome.json** — formatting and linting (Markdown formatter off)
+- **biome.json** — lint, format and import order (Markdown formatter off); the rules it
+  enforces are listed in [STYLE_GUIDE.md](STYLE_GUIDE.md#checked-by-tools)
 - **pnpm-workspace.yaml** — pnpm dependency permissions; tsdown agent skills are denied;
   `@cutticat/*` skips the one-day `minimumReleaseAge` delay, since our own CI publishes it
 - **.markdownlint.json** — Markdown line length **100** (MD013); see

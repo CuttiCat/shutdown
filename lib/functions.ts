@@ -1,13 +1,13 @@
 import type { DeepReadonly } from "@cutticat/types"
 import { shutdownDefaults } from "./constants.ts"
 import type {
-  RegisterShutdownOptions,
-  RegisteredShutdown,
   OnShutdownCallback,
+  RegisteredShutdown,
   RegisterShutdownCallback,
+  RegisterShutdownOptions,
+  ShutdownOptions,
   ShutdownStatus,
   UnregisterShutdownCallback,
-  ShutdownOptions,
 } from "./types.ts"
 
 /**

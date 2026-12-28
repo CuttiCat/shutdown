@@ -1,8 +1,8 @@
+import assert from "node:assert/strict"
 import { test } from "node:test"
-import assert from "node:assert"
 import type { Logger } from "@cutticat/types"
-import { registerShutdown, shutdownDefaults } from "#/index.ts"
 import type { ShutdownOptions } from "#/index.ts"
+import { registerShutdown, shutdownDefaults } from "#/index.ts"
 
 // Mock logger for tests (winston Logger has chaining, use type assertion)
 const createMockLogger = (): Logger =>
@@ -281,10 +281,8 @@ test("register: callback can return unregister function", () => {
   let unregisterCalled = false
   const shutdown = registerShutdown({
     logger: createMockLogger(),
-    register: () => {
-      return () => {
-        unregisterCalled = true
-      }
+    register: () => () => {
+      unregisterCalled = true
     },
   })
 
@@ -299,16 +297,12 @@ test("register can be called multiple times", () => {
     logger: createMockLogger(),
   })
 
-  shutdown.register(() => {
-    return () => {
-      unregisterCallbacks.push(() => {})
-    }
+  shutdown.register(() => () => {
+    unregisterCallbacks.push(() => {})
   })
 
-  shutdown.register(() => {
-    return () => {
-      unregisterCallbacks.push(() => {})
-    }
+  shutdown.register(() => () => {
+    unregisterCallbacks.push(() => {})
   })
 
   shutdown.dispose()
